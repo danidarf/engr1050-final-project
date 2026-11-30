@@ -4,6 +4,7 @@ import jacket_model
 
 
 class JacketModelClass:
+    # Same network as the notebook, written without torch so it runs on the Pico
     def __init__(self, W1, b1, W2, b2):
         self.W1 = W1
         self.b1 = b1
@@ -29,7 +30,7 @@ JACKETS = ["NONE", "LIGHT", "HEAVY"]
 
 # [temperature F, humidity %, wind mph, clouds %]
 tests = [[80, 50, 5, 20], [60, 60, 5, 50], [60, 60, 25, 90],
-         [48, 70, 3, 50], [48, 70, 20, 80], [30, 50, 10, 50]]
+         [52, 60, 3, 50], [52, 60, 20, 80], [30, 50, 10, 50]]
 
 for weather in tests:
     x = [(weather[i] - jacket_model.MEAN[i]) / jacket_model.STD[i] for i in range(4)]

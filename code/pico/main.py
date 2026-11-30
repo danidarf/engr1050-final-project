@@ -72,7 +72,7 @@ class BuzzerClass:
 
 
 class JacketModelClass:
-    # Same MLP as Lecture 25, written without torch so it runs on the Pico
+    # Same network as the notebook, written without torch so it runs on the Pico
     def __init__(self, W1, b1, W2, b2):
         self.W1 = W1
         self.b1 = b1

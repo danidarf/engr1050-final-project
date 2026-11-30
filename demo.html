@@ -104,13 +104,13 @@
       <div class="section-head">
         <p class="eyebrow">Machine learning</p>
         <h2>Training the jacket model</h2>
-        <p>Everything here comes from <a href="code/colab/jacket_model.ipynb">our Colab notebook</a> (<a href="https://colab.research.google.com/github/danidarf/engr1050-final-project/blob/main/code/colab/jacket_model.ipynb">open in Colab</a>). We downloaded <mark class="todo">TODO: from notebook</mark> hours of Philadelphia weather from 2023&ndash;2025 (7am&ndash;10pm only, when people are actually going outside) to train on, and kept <mark class="todo">TODO: from notebook</mark> hours from 2026 aside to test on.</p>
+        <p>Everything here comes from <a href="code/colab/jacket_model.ipynb">our Colab notebook</a> (<a href="https://colab.research.google.com/github/danidarf/engr1050-final-project/blob/main/code/colab/jacket_model.ipynb">open in Colab</a>). We downloaded 17,536 hours of Philadelphia weather from 2023&ndash;2025 (7am&ndash;10pm only, when people are actually going outside) to train on, and kept 5,184 hours from 2026 aside to test on.</p>
       </div>
 
       <div class="split">
         <figure class="frame">
           <a class="zoom" href="media/ml-training-data.png" title="Open full size"><img src="media/ml-training-data.png" alt="Scatter plot of training hours by temperature and wind speed, colored by jacket label." loading="lazy"></a>
-          <figcaption>Training hours colored by our label. The boundaries tilt: on windy hours you need a heavier jacket at the same temperature.</figcaption>
+          <figcaption>A random sample of 1,404 training hours, colored by our label. The boundaries tilt: on windy hours you need a heavier jacket at the same temperature.</figcaption>
         </figure>
         <figure class="frame">
           <a class="zoom" href="media/ml-loss.png" title="Open full size"><img src="media/ml-loss.png" alt="Training loss for both models dropping over the training steps." loading="lazy"></a>
@@ -125,20 +125,20 @@
             <table>
               <thead><tr><th>Method on 2026 test hours</th><th>Accuracy</th></tr></thead>
               <tbody>
-                <tr><td>Our neural network (temp, humidity, wind, clouds)</td><td><strong><mark class="todo">TODO: from notebook</mark></strong></td></tr>
-                <tr><td>Thermometer only (same cutoffs on air temperature)</td><td><mark class="todo">TODO: from notebook</mark></td></tr>
+                <tr><td>Our neural network (temp, humidity, wind, clouds)</td><td><strong>98.4%</strong></td></tr>
+                <tr><td>Thermometer only (same cutoffs on air temperature)</td><td>89.9%</td></tr>
               </tbody>
             </table>
           </div>
-          <p>The thermometer-only rule is our baseline: it is the &ldquo;just use an if statement&rdquo; answer from Lecture 25. The network beats it because it learned how wind and humidity change what the temperature feels like.</p>
+          <p>The thermometer-only rule is our baseline: it is what a simple if statement on a thermometer would give you. The network beats it because it learned how wind and humidity change what the temperature feels like.</p>
           <figure class="frame" style="margin-top:20px">
             <a class="zoom" href="media/ml-wind.png" title="Open full size"><img src="media/ml-wind.png" alt="Probability of needing a heavy jacket versus temperature for wind speeds of 0, 10 and 20 mph." loading="lazy"></a>
-            <figcaption>Model B&rsquo;s P(heavy jacket) versus temperature. Windier curves cross 50% at warmer temperatures: the model learned wind chill on its own.</figcaption>
+            <figcaption>Model B&rsquo;s P(heavy jacket) versus temperature. With no wind it switches to &ldquo;heavy&rdquo; around 48&deg;F; in 20&nbsp;mph wind, around 56&deg;F. The model learned wind chill on its own.</figcaption>
           </figure>
         </div>
         <figure class="frame">
           <a class="zoom" href="media/ml-confusion.png" title="Open full size"><img src="media/ml-confusion.png" alt="Confusion matrix of predicted versus true jacket level on 2026 test hours." loading="lazy"></a>
-          <figcaption>Confusion matrix on 2026 test hours. Almost all mistakes are between neighboring levels, right at the 45&deg;F and 65&deg;F cutoffs.</figcaption>
+          <figcaption>Confusion matrix on 2026 test hours. Every mistake is between neighboring levels (never &ldquo;none&rdquo; when it should be &ldquo;heavy&rdquo;), right around the 45&deg;F and 65&deg;F cutoffs.</figcaption>
         </figure>
       </div>
     </div>
@@ -271,7 +271,7 @@ class BuzzerClass:
 
 
 class JacketModelClass:
-    # Same MLP as Lecture 25, written without torch so it runs on the Pico
+    # Same network as the notebook, written without torch so it runs on the Pico
     def __init__(self, W1, b1, W2, b2):
         self.W1 = W1
         self.b1 = b1
@@ -421,7 +421,7 @@ while True:
               <tr><td>Connects to WiFi and shows live weather</td><td><mark class="todo">TODO</mark></td></tr>
               <tr><td>Weather matches a phone weather app</td><td><mark class="todo">TODO: how close?</mark></td></tr>
               <tr><td>Model gives a sensible jacket on the Pico</td><td><mark class="todo">TODO</mark></td></tr>
-              <tr><td>Model accuracy on 2026 test hours</td><td><mark class="todo">TODO: from notebook</mark> (thermometer only: <mark class="todo">TODO: from notebook</mark>)</td></tr>
+              <tr><td>Model accuracy on 2026 test hours</td><td>98.4% (thermometer only: 89.9%)</td></tr>
               <tr><td>Buttons switch screens and refresh</td><td><mark class="todo">TODO</mark></td></tr>
               <tr><td>Would we have agreed with it this week?</td><td><mark class="todo">TODO: compare a few mornings with what you actually wore</mark></td></tr>
             </tbody>

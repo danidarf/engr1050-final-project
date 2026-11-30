@@ -186,7 +186,7 @@ class LCDClass:
         <div class="split">
           <div>
             <h3>What it does</h3>
-            <p>The Pico Breadboard Kit has four buttons (K1&ndash;K4), four LEDs (LED1&ndash;LED4) and a buzzer, each brought out to a header pin that we jumper to a GPIO pin. We reuse the <code>ButtonClass</code> and <code>LEDClass</code> from our helicopter interface lab and add a small <code>BuzzerClass</code>.</p>
+            <p>The Pico Breadboard Kit has four buttons (K1&ndash;K4), four LEDs (LED1&ndash;LED4) and a buzzer, each brought out to a header pin that we jumper to a GPIO pin. We wrote a small class for each: <code>ButtonClass</code> catches a single press, <code>LEDClass</code> turns a light on and off, and <code>BuzzerClass</code> beeps.</p>
             <p>In the final station, LED1&ndash;3 mean no, light, and heavy jacket, LED4 is a status light, K1 switches screens, and K2 refreshes the weather.</p>
           </div>
           <div>
@@ -383,7 +383,7 @@ WIFI_PASSWORD = "your-password"</code></pre>
         <div class="split">
           <div>
             <h3>What it does</h3>
-            <p>Three choices (none, light, heavy) are really two yes/no questions, so we trained two of the binary classifiers from Lecture 25:</p>
+            <p>Three choices (none, light, heavy) are really two yes/no questions, so we trained two binary classifiers:</p>
             <ul>
               <li><strong>Model A:</strong> do I need any jacket?</li>
               <li><strong>Model B:</strong> do I need a heavy jacket?</li>
@@ -394,7 +394,7 @@ WIFI_PASSWORD = "your-password"</code></pre>
           </div>
           <div>
             <h3>How we tested it</h3>
-            <p>First in Colab, on 2026 weather the model never saw during training (results on the <a href="demo.html#ml">demo page</a>). Then on the Pico, with six made-up weather conditions to check it gives sensible answers, including the same 48&deg;F with and without wind. <mark class="todo">TODO: paste what the Pico printed.</mark></p>
+            <p>First in Colab, on 2026 weather the model never saw during training (results on the <a href="demo.html#ml">demo page</a>). Then on the Pico, with six made-up weather conditions to check it gives sensible answers, including the same 52&deg;F with and without wind. <mark class="todo">TODO: paste what the Pico printed.</mark></p>
             <details class="code">
               <summary>code/pico/04_model_test.py</summary>
 <pre><code class="language-python"># Component 4: run the trained jacket model on the Pico (no WiFi needed)
@@ -403,6 +403,7 @@ import jacket_model
 
 
 class JacketModelClass:
+    # Same network as the notebook, written without torch so it runs on the Pico
     def __init__(self, W1, b1, W2, b2):
         self.W1 = W1
         self.b1 = b1
@@ -428,7 +429,7 @@ JACKETS = ["NONE", "LIGHT", "HEAVY"]
 
 # [temperature F, humidity %, wind mph, clouds %]
 tests = [[80, 50, 5, 20], [60, 60, 5, 50], [60, 60, 25, 90],
-         [48, 70, 3, 50], [48, 70, 20, 80], [30, 50, 10, 50]]
+         [52, 60, 3, 50], [52, 60, 20, 80], [30, 50, 10, 50]]
 
 for weather in tests:
     x = [(weather[i] - jacket_model.MEAN[i]) / jacket_model.STD[i] for i in range(4)]
