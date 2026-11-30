@@ -28,4 +28,4 @@ code/pico/secrets_example.py             copy to secrets.py with your WiFi
 3. In Thonny, save `main.py`, `lcd_i2c.py`, `jacket_model.py`, and `secrets.py` to the Pico.
 4. Power it up.
 
-Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Site built from the [ENGR 1050 project template](https://github.com/natrask/engr1050-project-template).
+Weather data: [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
