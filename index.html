@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- EDIT: your project name | your group name -->
-  <title>Hover | Team Hover</title>
-  <meta name="description" content="A fan-powered arm that lifts itself to a target angle using a potentiometer, a transistor, and a Raspberry Pi Pico.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4570e'/%3E%3Cpath d='M6 11h20M16 11v12M11 23h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Layer Up | Team Layer Up</title>
+  <meta name="description" content="A Raspberry Pi Pico W weather station that shows live Philadelphia weather and uses a small neural network to recommend no jacket, a light jacket, or a heavy jacket.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M9 20a5 5 0 0 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 1 8z' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
@@ -14,11 +13,9 @@
 </head>
 <body>
 
-<!-- ===== Header: the same block appears on every page. Move aria-current="page" to the link for the page you are on. ===== -->
 <header class="site-header">
   <div class="container">
-    <!-- EDIT: your group name, and two letters for the logo square -->
-    <a class="brand" href="index.html"><span class="brand-mark">TH</span>Team Hover</a>
+    <a class="brand" href="index.html"><span class="brand-mark">LU</span>Team Layer Up</a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html" aria-current="page">Overview</a>
       <a href="components.html">Components</a>
@@ -29,18 +26,18 @@
 
 <main>
 
-  <!-- ===== Hero: project name, one-sentence pitch, and your best photo ===== -->
   <section class="hero">
     <div class="container hero-grid">
       <div>
         <p class="eyebrow">ENGR 1050 final project &middot; Fall 2026</p>
-        <h1>Hover: a fan&#8209;powered arm that holds its own angle</h1>
-        <p class="lede">We built a one-axis &ldquo;helicopter&rdquo;: a pendulum arm with a fan on the end. A Raspberry&nbsp;Pi Pico reads the arm&rsquo;s angle from a potentiometer and throttles the fan through a transistor, so the arm lifts itself toward 45&deg; and holds there.</p>
+        <h1>Layer Up: a weather station that tells you what to wear</h1>
+        <p class="lede">A Raspberry&nbsp;Pi Pico&nbsp;W pulls live Philadelphia weather over WiFi and shows it on an LCD. A small neural network that we trained on three years of Philly weather runs right on the Pico and lights up an LED for <strong>no jacket</strong>, a <strong>light jacket</strong>, or a <strong>heavy jacket</strong>.</p>
         <ul class="chips">
-          <li>Raspberry Pi Pico</li>
+          <li>Raspberry Pi Pico W</li>
           <li>MicroPython</li>
-          <li>Feedback control</li>
-          <li>Sensors &amp; actuators</li>
+          <li>Open-Meteo API</li>
+          <li>PyTorch</li>
+          <li>Binary classification</li>
         </ul>
         <div class="hero-actions">
           <a class="button" href="demo.html">Watch the demo &rarr;</a>
@@ -48,13 +45,15 @@
         </div>
       </div>
       <figure class="frame">
-        <img src="media/rig.jpg" alt="The end of the white arm, with a small DC motor wrapped in yellow tape and a red two-blade propeller." width="470" height="326">
-        <figcaption>The business end: a small DC motor and propeller taped to the tip of the arm. The potentiometer at the other end of the arm, at the pivot, measures its angle.</figcaption>
+        <!-- TODO: replace with <img src="media/station.jpg" alt="..."> -->
+        <div class="video-slot" role="img" aria-label="Placeholder for a photo of the finished station">
+          <div><p><strong>Photo: the finished station showing the weather</strong><br><code>media/station.jpg</code></p></div>
+        </div>
+        <figcaption>The finished station: LCD on top, jacket LEDs and buttons on the kit below.</figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- ===== Project summary: the rubric asks for exactly these two bullets ===== -->
   <section class="section">
     <div class="container">
       <div class="section-head">
@@ -64,49 +63,60 @@
       <ul class="summary">
         <li>
           <p class="eyebrow">Goal</p>
-          <!-- EDIT: one or two sentences on what you set out to build -->
-          <p>Make the arm lift itself to a target angle and hover there, using a sensor reading to decide, many times a second, how hard the fan should push.</p>
+          <p>Build a stand-alone weather station that shows the current Philadelphia weather and uses machine learning to answer the question we actually ask every morning: <em>do I need a jacket, and how heavy?</em></p>
         </li>
         <li>
           <p class="eyebrow">What we achieved</p>
-          <!-- EDIT: be honest. Partial success is fine; say what works and what doesn't yet. -->
-          <p>Each part works on its own: angle sensing, PWM power control, a transistor motor switch, and a four-button interface. Together, the arm rises and hovers near a 45&deg; target under proportional control. A small steady offset remains, and the buttons are not yet wired into the flight code.</p>
+          <p><mark class="todo">TODO: write this yourselves after testing. Say what works (live weather on the LCD, the model on the Pico, the LEDs and buttons), the test accuracy from the notebook, and anything that doesn't work yet.</mark></p>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- ===== System diagram: one box per stage. Add or remove <li> blocks to match your project. ===== -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">System</p>
         <h2>How the pieces connect</h2>
-        <p>The whole project is one feedback loop. The Pico goes around it about 20 times a second.</p>
+        <p>The Pico goes around this loop every 10 minutes, or right away when you press the refresh button.</p>
       </div>
       <ol class="flow">
         <li>
-          <h3>Sense</h3>
-          <p>The <strong>potentiometer</strong> at the pivot turns the arm&rsquo;s angle into a voltage, which the Pico reads as a number from 0 to 65535.</p>
+          <h3>Fetch</h3>
+          <p>The <strong>Pico&nbsp;W</strong> connects to WiFi and asks the free <strong>Open-Meteo</strong> API for the current temperature, humidity, wind, and clouds at Penn.</p>
         </li>
         <li>
-          <h3>Decide</h3>
-          <p>The <strong>Pico</strong> converts the reading to degrees, compares it with the 45&deg; target, and picks a fan power proportional to the error.</p>
+          <h3>Predict</h3>
+          <p>Two small <strong>neural networks</strong>, trained in Colab, answer &ldquo;any jacket?&rdquo; and &ldquo;heavy jacket?&rdquo; from those four numbers.</p>
         </li>
         <li>
-          <h3>Switch</h3>
-          <p>A <strong>transistor</strong> lets that small signal meter battery power to the motor, so the motor current never flows through the Pico.</p>
+          <h3>Show</h3>
+          <p>The <strong>LCD</strong> shows the weather and the recommendation. One of three <strong>LEDs</strong> lights up, and the <strong>buzzer</strong> beeps when the answer changes.</p>
         </li>
         <li>
-          <h3>Act</h3>
-          <p>The <strong>motor and fan</strong> push on the arm, changing its angle.</p>
+          <h3>Browse</h3>
+          <p>The kit&rsquo;s <strong>buttons</strong> flip between four screens or fetch new weather right away.</p>
         </li>
       </ol>
-      <p class="flow-loop">&#8635; The new angle feeds straight back into step 01.</p>
+      <p class="flow-loop">&#8635; Every 10 minutes the Pico fetches fresh weather and starts again.</p>
     </div>
   </section>
 
-  <!-- ===== Specs and parts list ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The answer</p>
+        <h2>Three jacket levels</h2>
+        <p>Our rule is based on the &ldquo;feels like&rdquo; temperature. The model has to learn it from the plain weather readings.</p>
+      </div>
+      <ul class="jacket-key">
+        <li><strong>No jacket</strong>Feels warmer than 65&deg;F. LED1 lights.</li>
+        <li><strong>Light jacket</strong>Feels like 45&ndash;65&deg;F. LED2 lights.</li>
+        <li><strong>Heavy jacket</strong>Feels colder than 45&deg;F. LED3 lights.</li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <div class="section-head">
@@ -117,58 +127,56 @@
         <div class="table-wrap">
           <table class="spec">
             <tbody>
-              <tr><th scope="row">Controller</th><td>Raspberry Pi Pico, MicroPython</td></tr>
-              <tr><th scope="row">Angle sensor</th><td>Rotary potentiometer on GP26 (16-bit ADC reading)</td></tr>
-              <tr><th scope="row">Motor driver</th><td>TIP31C transistor, base on GP15</td></tr>
-              <tr><th scope="row">Actuator</th><td>DC motor with propeller, battery pack</td></tr>
-              <tr><th scope="row">Motor signal</th><td>PWM at 10&nbsp;kHz, 16-bit duty cycle</td></tr>
-              <tr><th scope="row">Control law</th><td>Proportional, target 45&deg;</td></tr>
-              <tr><th scope="row">Loop rate</th><td>About 20&nbsp;Hz (50&nbsp;ms per pass)</td></tr>
+              <tr><th scope="row">Controller</th><td>Raspberry Pi Pico W, MicroPython</td></tr>
+              <tr><th scope="row">Display</th><td>SunFounder 16&times;2 LCD with I2C backpack, address 0x27, on GP0/GP1</td></tr>
+              <tr><th scope="row">Weather data</th><td>Open-Meteo forecast API (free, no key), Penn&rsquo;s coordinates</td></tr>
+              <tr><th scope="row">Inputs to the model</th><td>Temperature, humidity, wind speed, cloud cover</td></tr>
+              <tr><th scope="row">Model</th><td>Two 4&rarr;8&rarr;1 neural networks with a sigmoid output (Lecture 25 style)</td></tr>
+              <tr><th scope="row">Training data</th><td>Hourly Philadelphia weather, 2023&ndash;2025; tested on 2026</td></tr>
+              <tr><th scope="row">Outputs</th><td>LCD, 3 jacket LEDs + 1 status LED (GP16&ndash;19), buzzer (GP15)</td></tr>
+              <tr><th scope="row">Controls</th><td>K1 next screen (GP2), K2 refresh (GP3)</td></tr>
             </tbody>
           </table>
         </div>
         <div>
           <h3 style="margin-top:0">Parts list</h3>
           <ul class="checklist">
-            <li>Raspberry Pi Pico breadboard kit and USB cable</li>
-            <li>3D-printed arm and stand with a potentiometer at the pivot</li>
-            <li>Small DC motor with propeller</li>
-            <li>TIP31C transistor</li>
-            <li>Battery pack with alligator-clip leads</li>
-            <li>Jumper wires and a bench clamp</li>
+            <li>Raspberry Pi Pico W and micro-USB cable</li>
+            <li>Pico Breadboard Kit (buttons, LEDs, buzzer)</li>
+            <li>SunFounder IIC/I2C LCD1602 display module</li>
+            <li>Jumper wires</li>
+            <li>A WiFi network the Pico can join (phone hotspot)</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Links to the other two pages ===== -->
   <section class="section">
     <div class="container">
       <div class="cards">
         <a class="card" href="components.html">
           <p class="eyebrow">Page 2</p>
           <h2>Components</h2>
-          <p>The four parts we tested one at a time before building the full system, each with its wiring, code, and evidence that it works.</p>
+          <p>The LCD, the kit&rsquo;s buttons, LEDs and buzzer, the WiFi weather feed, and the jacket model, each tested on its own.</p>
           <span class="go">See the components &rarr;</span>
         </a>
         <a class="card" href="demo.html">
           <p class="eyebrow">Page 3</p>
           <h2>Final demo</h2>
-          <p>The hover test: what the system does, how we built it, the simulation that guided it, and what is still left to fix.</p>
+          <p>The full station running, how we trained the model, and how well it predicts.</p>
           <span class="go">Watch the demo &rarr;</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- ===== Team. You can list a group name only; nothing on this site has to identify you. ===== -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Team</p>
-        <h2>Team Hover</h2>
-        <p>We are a group of first-year engineering students in ENGR 1050, Introduction to Scientific Computing, at the University of Pennsylvania. We have chosen to list our group name only.</p>
+        <h2>Team Layer Up</h2>
+        <p>We are students in ENGR 1050, Introduction to Scientific Computing, at the University of Pennsylvania.</p>
       </div>
     </div>
   </section>
@@ -177,8 +185,8 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 Team Hover &middot; ENGR 1050 final project, University of Pennsylvania</p>
-    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a></p>
+    <p>&copy; 2026 Team Layer Up &middot; ENGR 1050 final project, University of Pennsylvania</p>
+    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a> &middot; Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</p>
   </div>
 </footer>
 

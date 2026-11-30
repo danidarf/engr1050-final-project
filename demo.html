@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Final demo | Team Hover</title>
-  <meta name="description" content="The Hover final demo: a fan-powered arm that lifts itself to 45 degrees under proportional control.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e4570e'/%3E%3Cpath d='M6 11h20M16 11v12M11 23h10' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>Final demo | Team Layer Up</title>
+  <meta name="description" content="The Layer Up weather station running end to end: live weather on the LCD and a jacket recommendation from a neural network running on the Pico W.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M9 20a5 5 0 0 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 1 8z' fill='white'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@500..700&display=swap">
@@ -15,7 +15,7 @@
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="index.html"><span class="brand-mark">TH</span>Team Hover</a>
+    <a class="brand" href="index.html"><span class="brand-mark">LU</span>Team Layer Up</a>
     <nav class="site-nav" aria-label="Pages">
       <a href="index.html">Overview</a>
       <a href="components.html">Components</a>
@@ -26,103 +26,163 @@
 
 <main>
 
-  <!-- ===== The demo video goes first: it is the main thing a visitor came to see. ===== -->
   <section class="hero">
     <div class="container">
       <p class="eyebrow">Final demo</p>
-      <h1>Hovering at 45&deg;</h1>
-      <p class="lede">The full system running together: the arm starts hanging, the controller starts, and the fan lifts the arm until it settles near the 45&deg; target.</p>
+      <h1>What should I wear today?</h1>
+      <p class="lede">The full station running: it connects to WiFi, fetches the weather, lights the jacket LED, and we press K1 to flip through all four screens.</p>
       <div style="margin-top:32px">
-        <!-- VIDEO: put your final demo here. For a file in the media folder:
-             <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4"></video></div>
-             For an unlisted YouTube video, paste YouTube's Share > Embed iframe inside <div class="video"> ... </div> instead. -->
+        <!-- TODO: replace the slot with <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4"></video></div> -->
         <div class="video-slot" role="img" aria-label="Placeholder for the final demo video">
-          <div><div class="play">&#9654;</div><p><strong>Video: the arm lifting itself and hovering at 45&deg;</strong><br><code>media/final-demo.mp4</code></p></div>
+          <div><div class="play">&#9654;</div><p><strong>Video: power up, weather loads, jacket LED lights, K1 cycles the screens</strong><br><code>media/final-demo.mp4</code></p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== (a) What the demo should show. Rubric: describe how your invention functions. ===== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What you are watching</p>
+        <h2>How the demo works</h2>
+      </div>
+      <div class="cards three">
+        <div class="card">
+          <p class="eyebrow">Device</p>
+          <h2>The hardware</h2>
+          <p>A Pico&nbsp;W on the Pico Breadboard Kit, with a 16&times;2 I2C LCD wired to GP0/GP1. Three of the kit&rsquo;s LEDs show the jacket level, the fourth shows when the Pico is fetching, the buzzer beeps when the answer changes, and two buttons control the display. It runs from USB power and a phone hotspot.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Program</p>
+          <h2>The code</h2>
+          <p><code>main.py</code> runs as soon as the Pico powers up. It connects to WiFi, then loops forever: every 10 minutes (or when K2 is pressed) it fetches the current weather, runs the jacket model, and updates the LEDs. Between fetches it watches the buttons and redraws the LCD.</p>
+        </div>
+        <div class="card">
+          <p class="eyebrow">Machine learning</p>
+          <h2>The prediction</h2>
+          <p>From temperature, humidity, wind and cloud cover alone, the model predicts which jacket our &ldquo;feels like&rdquo; rule calls for: no jacket (above 65&deg;F), light (45&ndash;65&deg;F) or heavy (below 45&deg;F). It never sees the feels-like value, so it has to learn how wind and humidity change how cold it feels.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
       <div class="split">
         <div>
-          <p class="eyebrow">What you are watching</p>
-          <h2>How the demo works</h2>
-          <p>Our invention is a fan on the end of a pivoting arm. When the program starts, the Pico reads the arm&rsquo;s angle about 20 times a second. Whenever the arm is away from the 45&deg; target, the Pico sets the fan&rsquo;s power in proportion to the error, using a transistor to switch battery power to the motor. The thrust moves the arm, the potentiometer reports the new angle, and the cycle repeats until the arm hangs in the air near the target.</p>
-          <p><strong>Success looks like:</strong> the arm rises on its own, stops swinging, and stays near 45&deg; with nobody touching it.</p>
+          <p class="eyebrow">The display</p>
+          <h2>Four screens</h2>
+          <p>Press K1 to step through them. Press K2 to fetch new weather right away. The values below are examples; the second row of screen 2 shows the two model probabilities.</p>
         </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Screen</th><th>Row 1</th><th>Row 2</th></tr></thead>
+            <tbody>
+              <tr><td>1. Now</td><td><code>Philly    12:15</code></td><td><code>41F feels 35F</code></td></tr>
+              <tr><td>2. Jacket</td><td><code>Jacket: HEAVY</code></td><td><code>any 99% hvy 87%</code></td></tr>
+              <tr><td>3. Today</td><td><code>Hi 47F  Lo 33F</code></td><td><code>Rain chance 20%</code></td></tr>
+              <tr><td>4. Details</td><td><code>Partly cloudy</code></td><td><code>12mph wind 58%RH</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <ol class="sequence four" style="margin-top:28px">
+        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-now.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 1 (now)"><div><p><strong>Photo: screen 1 (now)</strong><br><code>media/screen-now.jpg</code></p></div></div></li>
+        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-jacket.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 2 (jacket)"><div><p><strong>Photo: screen 2 (jacket)</strong><br><code>media/screen-jacket.jpg</code></p></div></div></li>
+        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-today.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 3 (today)"><div><p><strong>Photo: screen 3 (today)</strong><br><code>media/screen-today.jpg</code></p></div></div></li>
+        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-details.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 4 (details)"><div><p><strong>Photo: screen 4 (details)</strong><br><code>media/screen-details.jpg</code></p></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="ml">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Machine learning</p>
+        <h2>Training the jacket model</h2>
+        <p>Everything here comes from <a href="code/colab/jacket_model.ipynb">our Colab notebook</a> (<a href="https://colab.research.google.com/github/danidarf/engr1050-final-project/blob/main/code/colab/jacket_model.ipynb">open in Colab</a>). We downloaded <mark class="todo">TODO: from notebook</mark> hours of Philadelphia weather from 2023&ndash;2025 (7am&ndash;10pm only, when people are actually going outside) to train on, and kept <mark class="todo">TODO: from notebook</mark> hours from 2026 aside to test on.</p>
+      </div>
+
+      <div class="split">
+        <figure class="frame">
+          <a class="zoom" href="media/ml-training-data.png" title="Open full size"><img src="media/ml-training-data.png" alt="Scatter plot of training hours by temperature and wind speed, colored by jacket label." loading="lazy"></a>
+          <figcaption>Training hours colored by our label. The boundaries tilt: on windy hours you need a heavier jacket at the same temperature.</figcaption>
+        </figure>
+        <figure class="frame">
+          <a class="zoom" href="media/ml-loss.png" title="Open full size"><img src="media/ml-loss.png" alt="Training loss for both models dropping over the training steps." loading="lazy"></a>
+          <figcaption>Binary cross-entropy loss while training both models (100-step average).</figcaption>
+        </figure>
+      </div>
+
+      <div class="split" style="margin-top:28px">
         <div>
-          <p class="eyebrow">Control law</p>
-          <h2>Proportional control</h2>
-<p class="equation">error = 45&deg; &minus; &theta;
-power = 65535 &times; (&minus;error / 90&deg;)
-power is clipped to 0 &hellip; 65535</p>
-          <p>Fan power grows with the size of the error. 65535 is full power for the Pico&rsquo;s 16-bit PWM, and the clip keeps the command inside what the hardware accepts. The fan can only push one way, so a negative command just means &ldquo;fan off.&rdquo;</p>
+          <h3>How accurate is it?</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Method on 2026 test hours</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                <tr><td>Our neural network (temp, humidity, wind, clouds)</td><td><strong><mark class="todo">TODO: from notebook</mark></strong></td></tr>
+                <tr><td>Thermometer only (same cutoffs on air temperature)</td><td><mark class="todo">TODO: from notebook</mark></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The thermometer-only rule is our baseline: it is the &ldquo;just use an if statement&rdquo; answer from Lecture 25. The network beats it because it learned how wind and humidity change what the temperature feels like.</p>
+          <figure class="frame" style="margin-top:20px">
+            <a class="zoom" href="media/ml-wind.png" title="Open full size"><img src="media/ml-wind.png" alt="Probability of needing a heavy jacket versus temperature for wind speeds of 0, 10 and 20 mph." loading="lazy"></a>
+            <figcaption>Model B&rsquo;s P(heavy jacket) versus temperature. Windier curves cross 50% at warmer temperatures: the model learned wind chill on its own.</figcaption>
+          </figure>
         </div>
+        <figure class="frame">
+          <a class="zoom" href="media/ml-confusion.png" title="Open full size"><img src="media/ml-confusion.png" alt="Confusion matrix of predicted versus true jacket level on 2026 test hours." loading="lazy"></a>
+          <figcaption>Confusion matrix on 2026 test hours. Almost all mistakes are between neighboring levels, right at the 45&deg;F and 65&deg;F cutoffs.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ===== Design: optional, but a plot that explains a decision makes a project page much stronger. ===== -->
-  <section class="section">
-    <div class="container split">
-      <div>
-        <p class="eyebrow">Design</p>
-        <h2>We simulated it before we built it</h2>
-        <p>Before wiring the motor, we fit an ODE model of the arm to data from letting it swing freely, then simulated the controller across a range of gains, <em>K<sub>p</sub></em>.</p>
-        <p>The simulation made three predictions to check on the real rig:</p>
-        <ul>
-          <li>With too little gain, the arm never gets close to the target.</li>
-          <li>More gain gets closer to 45&deg; but swings more before settling.</li>
-          <li>Even the highest gain settles a few degrees <em>below</em> 45&deg;. That steady offset is a known limit of proportional-only control.</li>
-        </ul>
-      </div>
-      <figure class="frame">
-        <a class="zoom" href="media/sim-gain-sweep.png" title="Open full size"><img src="media/sim-gain-sweep.png" alt="Plot of simulated arm angle versus time for about ten gain values. All start near 120 degrees and oscillate; higher-gain curves settle closer to the dashed 45-degree target line but stay slightly below it." loading="lazy" width="843" height="686"></a>
-        <figcaption>Simulated angle over time for increasing gain <em>K<sub>p</sub></em>. Dashed line: the 45&deg; target.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===== Build steps: one <li> per step, text on the left and photo on the right. ===== -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Build</p>
         <h2>Putting it together</h2>
-        <p>The motor runs off the battery, so this wiring is about keeping that power away from the Pico. Each component is described in more detail on the <a href="components.html">components page</a>.</p>
+        <p>Each part is described in more detail on the <a href="components.html">components page</a>.</p>
       </div>
       <ol class="steps">
         <li>
           <div>
-            <h3>Power the breadboard from the battery</h3>
-            <p>Battery red lead to the + rail, black lead to the &minus; rail. Then connect a Pico <code>GND</code> pin to the &minus; rail so the Pico and the battery share a common ground.</p>
+            <h3>Flash MicroPython onto the Pico&nbsp;W</h3>
+            <p>Hold BOOTSEL, plug in USB, and drag the Pico&nbsp;W MicroPython <code>.uf2</code> file onto the drive that appears. Make sure it&rsquo;s the <strong>Pico&nbsp;W</strong> firmware, which includes WiFi.</p>
           </div>
-          <figure class="frame"><a class="zoom" href="media/heli-step1-power.jpg" title="Open full size"><img src="media/heli-step1-power.jpg" alt="A battery pack connected by alligator clips to the breadboard's power rails." loading="lazy"></a></figure>
+          <!-- TODO: replace with <figure class="frame"><img src="media/build-pico.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: Pico W seated in the kit"><div><p><strong>Photo: Pico W seated in the kit</strong><br><code>media/build-pico.jpg</code></p></div></div>
         </li>
         <li>
           <div>
-            <h3>Extend the motor leads</h3>
-            <p>Clip a jumper onto each of the motor&rsquo;s two wires so they reach the breadboard. Keep track of which is which: reversed, the fan blows down instead of up.</p>
+            <h3>Wire the LCD</h3>
+            <p>GND&rarr;GND, VCC&rarr;VBUS, SDA&rarr;GP0, SCL&rarr;GP1, as in <a href="components.html#lcd">component 01</a>.</p>
           </div>
-          <figure class="frame"><a class="zoom" href="media/heli-step2-motor.jpg" title="Open full size"><img src="media/heli-step2-motor.jpg" alt="The motor's red and blue wires extended with alligator clips and jumper wires." loading="lazy"></a></figure>
+          <!-- TODO: replace with <figure class="frame"><img src="media/build-lcd.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: LCD wiring"><div><p><strong>Photo: LCD wiring</strong><br><code>media/build-lcd.jpg</code></p></div></div>
         </li>
         <li>
           <div>
-            <h3>Wire the transistor</h3>
-            <p>TIP31C in rows 1&ndash;3, letters facing you. Base to <code>GP15</code>, collector to the motor&rsquo;s blue (negative) lead, emitter to the &minus; rail, and the motor&rsquo;s red lead to the + rail. The transistor now sits between the motor and ground and decides how much current flows.</p>
+            <h3>Jumper the kit&rsquo;s buttons, LEDs and buzzer</h3>
+            <p>K1&rarr;GP2, K2&rarr;GP3, LED1&ndash;LED4&rarr;GP16&ndash;GP19, BEEP&rarr;GP15, as in <a href="components.html#kit">component 02</a>.</p>
           </div>
-          <figure class="frame"><a class="zoom" href="media/heli-step3-transistor.jpg" title="Open full size"><img src="media/heli-step3-transistor.jpg" alt="Close-up of the transistor on the breadboard next to the propeller and wiring." loading="lazy"></a></figure>
+          <!-- TODO: replace with <figure class="frame"><img src="media/build-kit.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Photo: kit jumpers"><div><p><strong>Photo: kit jumpers</strong><br><code>media/build-kit.jpg</code></p></div></div>
         </li>
         <li>
           <div>
-            <h3>Wire the potentiometer to the Pico</h3>
-            <p>Exactly as in <a href="components.html#potentiometer">component 01</a>: center pin to <code>GP26</code>, outer pins to the Pico&rsquo;s own <code>3V3</code> and <code>GND</code>.</p>
-            <div class="callout warn"><p>Never connect the potentiometer to the battery&rsquo;s + rail; that voltage would destroy the Pico. Keep fingers and hair clear of the propeller, and don&rsquo;t let the alligator clips touch each other.</p></div>
+            <h3>Copy the files onto the Pico</h3>
+            <p>In Thonny, save <code>main.py</code>, <code>lcd_i2c.py</code>, <code>jacket_model.py</code> and your own <code>secrets.py</code> to the Pico. Because the file is named <code>main.py</code>, it runs automatically whenever the Pico gets power.</p>
           </div>
-          <figure class="frame"><a class="zoom" href="media/pot-wire-signal.jpg" title="Open full size"><img src="media/pot-wire-signal.jpg" alt="The potentiometer's center pin wired to GP26 on the Pico." loading="lazy"></a></figure>
+          <!-- TODO: replace with <figure class="frame"><img src="media/build-files.png" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+          <div class="video-slot" role="img" aria-label="Placeholder: Screenshot: the four files on the Pico in Thonny"><div><p><strong>Screenshot: the four files on the Pico in Thonny</strong><br><code>media/build-files.png</code></p></div></div>
         </li>
       </ol>
     </div>
@@ -132,55 +192,223 @@ power is clipped to 0 &hellip; 65535</p>
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Code</p>
-        <h2>The flight program</h2>
-        <p>About 30 lines of MicroPython. To run it, open it in Thonny, choose the <em>MicroPython (Raspberry Pi Pico)</em> interpreter, and press Run. Calibrate <code>theta0</code> and <code>theta90</code> for your rig first, using the procedure from component 01.</p>
+        <h2>The station program</h2>
+        <p>Needs <a href="code/pico/lcd_i2c.py">lcd_i2c.py</a>, <a href="code/pico/jacket_model.py">jacket_model.py</a> (made by the notebook) and a <code>secrets.py</code> with your WiFi name and password.</p>
       </div>
       <details class="code" open>
-        <summary>code/helicopter_hover.py</summary>
-<pre><code class="language-python"># Final demo: make the helicopter hover at a target angle
-# Proportional control: the fan's power is proportional to the angle error.
-# Wiring: potentiometer center pin -&gt; GP26 (outer pins to 3V3 and GND on the Pico,
-#         NOT the battery rail); GP15 -&gt; transistor base; motor and battery on the
-#         breadboard rails, switched by the transistor. See demo.html for photos.
-from machine import Pin, PWM, ADC
-from time import sleep
+              <summary>code/pico/main.py</summary>
+<pre><code class="language-python"># Weather station + jacket recommender (runs on the Pico W at power-up)
+# Needs on the Pico: main.py, lcd_i2c.py, jacket_model.py, secrets.py
+from machine import Pin, I2C
+import network
+import requests
+import math
+import time
+from lcd_i2c import LCDClass
+from secrets import WIFI_SSID, WIFI_PASSWORD
+import jacket_model
 
-pwm = PWM(Pin(15))
-pwm.freq(10000)
-adc = ADC(Pin(26))
+URL = ("https://api.open-meteo.com/v1/forecast?latitude=39.9522&amp;longitude=-75.1932"
+       "&amp;current=temperature_2m,apparent_temperature,relative_humidity_2m,"
+       "wind_speed_10m,cloud_cover,weather_code"
+       "&amp;daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max"
+       "&amp;temperature_unit=fahrenheit&amp;wind_speed_unit=mph"
+       "&amp;timezone=America%2FNew_York&amp;forecast_days=1")
 
-setpoint = 45
-invert_flag = True
+CONDITIONS = {0: "Clear", 1: "Mostly clear", 2: "Partly cloudy", 3: "Overcast",
+              45: "Fog", 48: "Fog", 51: "Drizzle", 53: "Drizzle", 55: "Drizzle",
+              61: "Light rain", 63: "Rain", 65: "Heavy rain", 71: "Light snow",
+              73: "Snow", 75: "Heavy snow", 80: "Showers", 81: "Showers",
+              82: "Heavy showers", 95: "Thunderstorm"}
 
-if invert_flag:
-    theta0 = 34000
-    theta90 = 9200
-else:
-    theta0 = 9200
-    theta90 = 34000
+REFRESH_SECONDS = 600
+
+
+class ButtonClass:
+    def __init__(self, pin_number):
+        self.button = Pin(pin_number, Pin.IN, Pin.PULL_DOWN)
+        self.oldbuttonstate = self.button.value()
+
+    def catchPress(self):
+        newbuttonstate = self.button.value()
+        if self.oldbuttonstate == 0 and newbuttonstate == 1:
+            self.oldbuttonstate = newbuttonstate
+            return True
+        self.oldbuttonstate = newbuttonstate
+        time.sleep(0.01)
+        return False
+
+
+class LEDClass:
+    def __init__(self, pin_number, initial_state=False):
+        self.led = Pin(pin_number, Pin.OUT)
+        self.state = initial_state
+        if self.state:
+            self.led.on()
+        else:
+            self.led.off()
+
+    def toggle(self):
+        if self.state:
+            self.led.off()
+            self.state = False
+        else:
+            self.led.on()
+            self.state = True
+
+
+class BuzzerClass:
+    def __init__(self, pin_number):
+        self.buzzer = Pin(pin_number, Pin.OUT)
+        self.buzzer.off()
+
+    def beep(self, times=1):
+        for i in range(times):
+            self.buzzer.on()
+            time.sleep(0.08)
+            self.buzzer.off()
+            time.sleep(0.08)
+
+
+class JacketModelClass:
+    # Same MLP as Lecture 25, written without torch so it runs on the Pico
+    def __init__(self, W1, b1, W2, b2):
+        self.W1 = W1
+        self.b1 = b1
+        self.W2 = W2
+        self.b2 = b2
+
+    def forward(self, x):
+        h1 = []
+        for i in range(len(self.W1)):
+            z = self.b1[i]
+            for j in range(len(x)):
+                z += self.W1[i][j] * x[j]
+            h1.append(math.tanh(z))
+        y = self.b2[0]
+        for i in range(len(h1)):
+            y += self.W2[0][i] * h1[i]
+        return 1 / (1 + math.exp(-y))
+
+
+def normalize(weather):
+    x = [weather["temp"], weather["humidity"], weather["wind"], weather["clouds"]]
+    return [(x[i] - jacket_model.MEAN[i]) / jacket_model.STD[i] for i in range(4)]
+
+
+def recommend(weather):
+    x = normalize(weather)
+    p_any = anyJacketModel.forward(x)
+    p_heavy = heavyJacketModel.forward(x)
+    if p_heavy &gt; 0.5:
+        choice = 2
+    elif p_any &gt; 0.5:
+        choice = 1
+    else:
+        choice = 0
+    return choice, p_any, p_heavy
+
+
+def connect_wifi():
+    wlan = network.WLAN(network.STA_IF)
+    wlan.active(True)
+    wlan.connect(WIFI_SSID, WIFI_PASSWORD)
+    for i in range(30):
+        if wlan.isconnected():
+            return True
+        time.sleep(0.5)
+    return False
+
+
+def get_weather():
+    r = requests.get(URL)
+    data = r.json()
+    r.close()
+    now = data["current"]
+    today = data["daily"]
+    return {
+        "time": now["time"][11:16],
+        "temp": now["temperature_2m"],
+        "feels": now["apparent_temperature"],
+        "humidity": now["relative_humidity_2m"],
+        "wind": now["wind_speed_10m"],
+        "clouds": now["cloud_cover"],
+        "condition": CONDITIONS.get(now["weather_code"], f"Code {now['weather_code']}"),
+        "high": today["temperature_2m_max"][0],
+        "low": today["temperature_2m_min"][0],
+        "rain": today["precipitation_probability_max"][0],
+    }
+
+
+def screen_text(screen, w, choice, p_any, p_heavy):
+    if screen == 0:
+        return f"Philly    {w['time']}", f"{round(w['temp'])}F feels {round(w['feels'])}F"
+    if screen == 1:
+        return f"Jacket: {JACKETS[choice]}", f"any {round(100*p_any)}% hvy {round(100*p_heavy)}%"
+    if screen == 2:
+        return f"Hi {round(w['high'])}F  Lo {round(w['low'])}F", f"Rain chance {w['rain']}%"
+    return w["condition"], f"{round(w['wind'])}mph wind {w['humidity']}%RH"
+
+
+print("Program is running")
+
+JACKETS = ["NONE", "LIGHT", "HEAVY"]
+
+lcd = LCDClass(I2C(0, sda=Pin(0), scl=Pin(1), freq=100000), addr=0x27)
+nextButton = ButtonClass(pin_number=2)
+refreshButton = ButtonClass(pin_number=3)
+jacketLEDs = [LEDClass(16), LEDClass(17), LEDClass(18)]
+statusLED = LEDClass(19)
+buzzer = BuzzerClass(15)
+
+anyJacketModel = JacketModelClass(*jacket_model.ANY_JACKET)
+heavyJacketModel = JacketModelClass(*jacket_model.HEAVY_JACKET)
+
+lcd.show("Weather station", "Connecting...")
+statusLED.toggle()
+if not connect_wifi():
+    lcd.show("WiFi failed", "Check secrets.py")
+    raise SystemExit
+statusLED.toggle()
+
+screen = 0
+last_choice = -1
+last_update = -REFRESH_SECONDS
+weather = None
 
 while True:
-    pot_value = adc.read_u16()
+    if refreshButton.catchPress():
+        last_update = -REFRESH_SECONDS
+    if nextButton.catchPress():
+        screen = (screen + 1) % 4
 
-    theta_value = 90.0*(pot_value-theta0)/(theta90-theta0)
+    if time.time() - last_update &gt;= REFRESH_SECONDS:
+        statusLED.toggle()
+        try:
+            weather = get_weather()
+            choice, p_any, p_heavy = recommend(weather)
+            print(f"{weather['time']} temp: {weather['temp']}, feels: {weather['feels']}, jacket: {JACKETS[choice]}, P(any): {p_any:.2f}, P(heavy): {p_heavy:.2f}")
+        except Exception as e:
+            print("Fetch failed:", e)
+        statusLED.toggle()
+        last_update = time.time()
 
-    error = setpoint - theta_value
-    control_signal = 65535 * (-1*error / 90)
+        if weather is not None and choice != last_choice:
+            for i in range(3):
+                if (i == choice) != jacketLEDs[i].state:
+                    jacketLEDs[i].toggle()
+            buzzer.beep(choice + 1)
+            last_choice = choice
 
-    out_val = min(65535, int(control_signal))
-    out_val = max(0, out_val)
-    pwm.duty_u16(out_val)
-
-
-    print(f"theta: {theta_value}, setpoint: {setpoint}, pot: {pot_value}")
-    print(f"control {control_signal} Error: {error}, Duty: {out_val}")
-    sleep(0.05)</code></pre>
-      </details>
-      <a class="code-link" href="code/helicopter_hover.py">Download helicopter_hover.py</a>
+    if weather is not None:
+        line1, line2 = screen_text(screen, weather, choice, p_any, p_heavy)
+        lcd.show(line1, line2)
+    time.sleep(0.1)</code></pre>
+            </details>
+            <a class="code-link" href="code/pico/main.py">Download main.py</a>
     </div>
   </section>
 
-  <!-- ===== Results and next steps. Partial success is fine; document exactly what does and doesn't work. ===== -->
   <section class="section" id="next">
     <div class="container split">
       <div>
@@ -190,21 +418,24 @@ while True:
           <table>
             <thead><tr><th>Test</th><th>Result</th></tr></thead>
             <tbody>
-              <tr><td>Arm lifts from hanging with no help</td><td><span class="yes">Yes</span></td></tr>
-              <tr><td>Arm stops swinging and holds steady</td><td><span class="yes">Yes</span>, settles in <mark class="todo">TODO: seconds, from the video</mark></td></tr>
-              <tr><td>Holds exactly 45&deg;</td><td><span class="no">Close</span>, settles at <mark class="todo">TODO: angle from the printout</mark></td></tr>
-              <tr><td>Target can be changed with the buttons</td><td><span class="no">Not yet</span>, see next steps</td></tr>
+              <tr><td>Connects to WiFi and shows live weather</td><td><mark class="todo">TODO</mark></td></tr>
+              <tr><td>Weather matches a phone weather app</td><td><mark class="todo">TODO: how close?</mark></td></tr>
+              <tr><td>Model gives a sensible jacket on the Pico</td><td><mark class="todo">TODO</mark></td></tr>
+              <tr><td>Model accuracy on 2026 test hours</td><td><mark class="todo">TODO: from notebook</mark> (thermometer only: <mark class="todo">TODO: from notebook</mark>)</td></tr>
+              <tr><td>Buttons switch screens and refresh</td><td><mark class="todo">TODO</mark></td></tr>
+              <tr><td>Would we have agreed with it this week?</td><td><mark class="todo">TODO: compare a few mornings with what you actually wore</mark></td></tr>
             </tbody>
           </table>
         </div>
       </div>
       <div>
-        <p class="eyebrow">Next steps</p>
+        <p class="eyebrow">Limits and next steps</p>
         <h2>What we would do next</h2>
         <ul class="checklist">
-          <li><strong>Merge the button interface into the flight code</strong> so the target can change without re-uploading the program. Both pieces work; they just haven&rsquo;t been combined into one loop.</li>
-          <li><strong>Remove the steady offset</strong> by adding an integral term (PI control), testing it in the simulator first.</li>
-          <li><strong>Log the angle during flight</strong> with the file-writing code from our sensor lab, and plot the measured response against the simulation.</li>
+          <li><strong>Label with our own opinions.</strong> Our labels come from a fixed feels-like rule. Next we would each label real days by what we actually wore, so the model learns our taste instead of a formula.</li>
+          <li><strong>Add rain.</strong> A light jacket at 70&deg;F in a downpour is a different answer. Adding precipitation as a fifth input, and a rain-jacket LED, is a natural next step.</li>
+          <li><strong>Training data vs. live data.</strong> We trained on Open-Meteo&rsquo;s historical archive and run on its live forecast. They come from different weather models, so live predictions can be a little off near the cutoffs.</li>
+          <li><strong>Campus WiFi.</strong> The Pico can&rsquo;t log in to AirPennNet, so it needs a hotspot.</li>
         </ul>
       </div>
     </div>
@@ -231,8 +462,8 @@ while True:
 
 <footer class="site-footer">
   <div class="container">
-    <p>&copy; 2026 Team Hover &middot; ENGR 1050 final project, University of Pennsylvania</p>
-    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a></p>
+    <p>&copy; 2026 Team Layer Up &middot; ENGR 1050 final project, University of Pennsylvania</p>
+    <p>Built from the <a href="https://github.com/natrask/engr1050-project-template">ENGR 1050 project template</a> &middot; Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0)</p>
   </div>
 </footer>
 
