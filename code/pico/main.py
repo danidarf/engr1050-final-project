@@ -158,9 +158,9 @@ JACKETS = ["NONE", "LIGHT", "HEAVY"]
 lcd = LCDClass(I2C(0, sda=Pin(0), scl=Pin(1), freq=100000), addr=0x27)
 nextButton = ButtonClass(pin_number=2)
 refreshButton = ButtonClass(pin_number=3)
-jacketLEDs = [LEDClass(16), LEDClass(17), LEDClass(18)]
-statusLED = LEDClass(19)
-buzzer = BuzzerClass(15)
+jacketLEDs = [LEDClass(6), LEDClass(7), LEDClass(8)]
+statusLED = LEDClass(9)
+buzzer = BuzzerClass(10)
 
 anyJacketModel = JacketModelClass(*jacket_model.ANY_JACKET)
 heavyJacketModel = JacketModelClass(*jacket_model.HEAVY_JACKET)

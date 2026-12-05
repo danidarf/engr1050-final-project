@@ -1,5 +1,5 @@
 # Component 2: kit buttons, LEDs and buzzer
-# Jumpers: K1 -> GP2, K2 -> GP3, LED1-LED4 -> GP16-GP19, BEEP -> GP15
+# Jumpers: K1 -> GP2, K2 -> GP3, LED1-LED4 -> GP6-GP9, BEEP -> GP10
 from machine import Pin
 import time
 
@@ -54,8 +54,8 @@ print("Program is running")
 
 nextButton = ButtonClass(pin_number=2)
 refreshButton = ButtonClass(pin_number=3)
-leds = [LEDClass(16), LEDClass(17), LEDClass(18), LEDClass(19)]
-buzzer = BuzzerClass(15)
+leds = [LEDClass(6), LEDClass(7), LEDClass(8), LEDClass(9)]
+buzzer = BuzzerClass(10)
 
 # K1 moves the lit LED along; K2 beeps
 current = 0

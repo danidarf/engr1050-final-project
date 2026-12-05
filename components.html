@@ -197,11 +197,11 @@ class LCDClass:
                 <tbody>
                   <tr><td>K1</td><td><code>GP2</code></td><td>Next screen</td></tr>
                   <tr><td>K2</td><td><code>GP3</code></td><td>Refresh weather</td></tr>
-                  <tr><td>LED1</td><td><code>GP16</code></td><td>No jacket</td></tr>
-                  <tr><td>LED2</td><td><code>GP17</code></td><td>Light jacket</td></tr>
-                  <tr><td>LED3</td><td><code>GP18</code></td><td>Heavy jacket</td></tr>
-                  <tr><td>LED4</td><td><code>GP19</code></td><td>Status</td></tr>
-                  <tr><td>BEEP</td><td><code>GP15</code></td><td>Buzzer</td></tr>
+                  <tr><td>LED1</td><td><code>GP6</code></td><td>No jacket</td></tr>
+                  <tr><td>LED2</td><td><code>GP7</code></td><td>Light jacket</td></tr>
+                  <tr><td>LED3</td><td><code>GP8</code></td><td>Heavy jacket</td></tr>
+                  <tr><td>LED4</td><td><code>GP9</code></td><td>Status</td></tr>
+                  <tr><td>BEEP</td><td><code>GP10</code></td><td>Buzzer</td></tr>
                 </tbody>
               </table>
             </div>
@@ -210,7 +210,7 @@ class LCDClass:
             <details class="code">
               <summary>code/pico/02_buttons_leds_buzzer.py</summary>
 <pre><code class="language-python"># Component 2: kit buttons, LEDs and buzzer
-# Jumpers: K1 -&gt; GP2, K2 -&gt; GP3, LED1-LED4 -&gt; GP16-GP19, BEEP -&gt; GP15
+# Jumpers: K1 -&gt; GP2, K2 -&gt; GP3, LED1-LED4 -&gt; GP6-GP9, BEEP -&gt; GP10
 from machine import Pin
 import time
 
@@ -265,8 +265,8 @@ print("Program is running")
 
 nextButton = ButtonClass(pin_number=2)
 refreshButton = ButtonClass(pin_number=3)
-leds = [LEDClass(16), LEDClass(17), LEDClass(18), LEDClass(19)]
-buzzer = BuzzerClass(15)
+leds = [LEDClass(6), LEDClass(7), LEDClass(8), LEDClass(9)]
+buzzer = BuzzerClass(10)
 
 # K1 moves the lit LED along; K2 beeps
 current = 0
