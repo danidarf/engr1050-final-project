@@ -40,11 +40,10 @@
         <table class="index-table">
           <thead><tr><th>#</th><th>Component</th><th>Role in the project</th><th>Status</th></tr></thead>
           <tbody>
-            <!-- TODO: change "To test" to <span class="status ok">Working</span> once each one passes -->
-            <tr><td>01</td><td><a href="#lcd">16&times;2 I2C LCD</a></td><td>Shows the weather and the recommendation</td><td><span class="status warn">To test</span></td></tr>
-            <tr><td>02</td><td><a href="#kit">Buttons, LEDs and buzzer</a></td><td>Controls and the jacket indicator lights</td><td><span class="status warn">To test</span></td></tr>
-            <tr><td>03</td><td><a href="#weather">WiFi and live weather</a></td><td>Gets current conditions from Open-Meteo</td><td><span class="status warn">To test</span></td></tr>
-            <tr><td>04</td><td><a href="#model">Jacket model</a></td><td>Turns the weather into a jacket recommendation</td><td><span class="status warn">To test</span></td></tr>
+            <tr><td>01</td><td><a href="#lcd">16&times;2 I2C LCD</a></td><td>Shows the weather and the recommendation</td><td><span class="status ok">Working</span></td></tr>
+            <tr><td>02</td><td><a href="#kit">Buttons, LEDs and buzzer</a></td><td>Controls and the jacket indicator lights</td><td><span class="status ok">Working</span></td></tr>
+            <tr><td>03</td><td><a href="#weather">WiFi and live weather</a></td><td>Gets current conditions from Open-Meteo</td><td><span class="status ok">Working</span></td></tr>
+            <tr><td>04</td><td><a href="#model">Jacket model</a></td><td>Turns the weather into a jacket recommendation</td><td><span class="status ok">Working</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -61,7 +60,7 @@
             <p class="eyebrow">Output</p>
             <h2>16&times;2 I2C LCD</h2>
           </div>
-          <span class="status warn">To test</span>
+          <span class="status ok">Working</span>
         </header>
         <div class="split">
           <div>
@@ -83,7 +82,7 @@
               </table>
             </div>
             <h3>How we tested it</h3>
-            <p>The program scans the I2C bus and prints the address it finds, then shows a counter that ticks up every second. <mark class="todo">TODO: what the scan printed, and whether you had to turn the contrast screw on the back.</mark></p>
+            <p>The program scans the I2C bus and prints the address it finds, then shows a counter that ticks up every second. The scan printed <code>I2C devices found: [39]</code>. <mark class="todo">TODO: whether you had to turn the contrast screw on the back.</mark></p>
             <details class="code">
               <summary>code/pico/01_lcd_test.py</summary>
 <pre><code class="language-python"># Component 1: LCD screen
@@ -178,7 +177,7 @@ class LCDClass:
             <p class="eyebrow">Controls and indicators</p>
             <h2>Buttons, LEDs and buzzer</h2>
           </div>
-          <span class="status warn">To test</span>
+          <span class="status ok">Working</span>
         </header>
         <div class="split">
           <div>
@@ -298,7 +297,7 @@ while True:
             <p class="eyebrow">Data source</p>
             <h2>WiFi and live weather</h2>
           </div>
-          <span class="status warn">To test</span>
+          <span class="status ok">Working</span>
         </header>
         <div class="split">
           <div>
@@ -309,7 +308,16 @@ while True:
           </div>
           <div>
             <h3>How we tested it</h3>
-            <p>The program prints the Pico&rsquo;s IP address and the current conditions in Thonny. We compared them with a weather app at the same time. <mark class="todo">TODO: paste one printout and say how close it was to the weather app.</mark></p>
+            <p>The program prints the Pico&rsquo;s IP address and the current conditions in Thonny. We compared them with a weather app at the same time. <mark class="todo">TODO: say how close it was to the weather app.</mark></p>
+            <pre><code>Connecting to WiFi...
+Connected: True 172.20.10.9
+Time:       2026-11-30T20:15
+Temp (F):   44.4
+Feels (F):  38.9
+Humidity %: 75
+Wind (mph): 6.0
+Clouds %:   0
+Code:       0</code></pre>
             <details class="code">
               <summary>code/pico/03_wifi_weather_test.py</summary>
 <pre><code class="language-python"># Component 3: WiFi + live weather from Open-Meteo (free, no API key)
@@ -372,7 +380,7 @@ WIFI_PASSWORD = "your-password"</code></pre>
             <p class="eyebrow">Machine learning</p>
             <h2>Jacket model</h2>
           </div>
-          <span class="status warn">To test</span>
+          <span class="status ok">Working</span>
         </header>
         <div class="split">
           <div>
@@ -388,7 +396,13 @@ WIFI_PASSWORD = "your-password"</code></pre>
           </div>
           <div>
             <h3>How we tested it</h3>
-            <p>First in Colab, on 2026 weather the model never saw during training (results on the <a href="demo.html#ml">demo page</a>). Then on the Pico, with six made-up weather conditions to check it gives sensible answers, including the same 52&deg;F with and without wind. <mark class="todo">TODO: paste what the Pico printed.</mark></p>
+            <p>First in Colab, on 2026 weather the model never saw during training (results on the <a href="demo.html#ml">demo page</a>). Then on the Pico, with six made-up weather conditions to check it gives sensible answers, including the same 52&deg;F with and without wind.</p>
+            <pre><code>80F, 5mph wind -&gt; P(any) 0.00, P(heavy) 0.00 -&gt; NONE
+60F, 5mph wind -&gt; P(any) 1.00, P(heavy) 0.00 -&gt; LIGHT
+60F, 25mph wind -&gt; P(any) 1.00, P(heavy) 0.02 -&gt; LIGHT
+52F, 3mph wind -&gt; P(any) 1.00, P(heavy) 0.01 -&gt; LIGHT
+52F, 20mph wind -&gt; P(any) 1.00, P(heavy) 0.99 -&gt; HEAVY
+30F, 10mph wind -&gt; P(any) 1.00, P(heavy) 1.00 -&gt; HEAVY</code></pre>
             <details class="code">
               <summary>code/pico/04_model_test.py</summary>
 <pre><code class="language-python"># Component 4: run the trained jacket model on the Pico (no WiFi needed)
