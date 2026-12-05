@@ -32,10 +32,7 @@
       <h1>What should I wear today?</h1>
       <p class="lede">The full station running: it connects to WiFi, fetches the weather, lights the jacket LED, and we press K1 to flip through all four screens.</p>
       <div style="margin-top:32px">
-        <!-- TODO: replace the slot with <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4"></video></div> -->
-        <div class="video-slot" role="img" aria-label="Placeholder for the final demo video">
-          <div><div class="play">&#9654;</div><p><strong>Video: power up, weather loads, jacket LED lights, K1 cycles the screens</strong><br><code>media/final-demo.mp4</code></p></div>
-        </div>
+        <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4"></video></div>
       </div>
     </div>
   </section>
@@ -87,14 +84,10 @@
         </div>
       </div>
       <ol class="sequence four" style="margin-top:28px">
-        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-now.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 1 (now)"><div><p><strong>Photo: screen 1 (now)</strong><br><code>media/screen-now.jpg</code></p></div></div></li>
-        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-jacket.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 2 (jacket)"><div><p><strong>Photo: screen 2 (jacket)</strong><br><code>media/screen-jacket.jpg</code></p></div></div></li>
-        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-today.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 3 (today)"><div><p><strong>Photo: screen 3 (today)</strong><br><code>media/screen-today.jpg</code></p></div></div></li>
-        <li><!-- TODO: replace with <figure class="frame"><img src="media/screen-details.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Photo: screen 4 (details)"><div><p><strong>Photo: screen 4 (details)</strong><br><code>media/screen-details.jpg</code></p></div></div></li>
+        <li><figure class="frame"><img src="media/screen-now.jpg" alt="LCD reading Philly 20:15 on the top line and 46F feels 42F on the bottom line" loading="lazy"><figcaption>Screen 1: current temperature and feels-like.</figcaption></figure></li>
+        <li><figure class="frame"><img src="media/screen-jacket.jpg" alt="LCD reading Jacket: HEAVY on the top line and any 100% hvy 97% on the bottom line" loading="lazy"><figcaption>Screen 2: the jacket recommendation and the model's confidence.</figcaption></figure></li>
+        <li><figure class="frame"><img src="media/screen-today.jpg" alt="LCD reading Hi 58F Lo 42F on the top line and Rain chance 100% on the bottom line" loading="lazy"><figcaption>Screen 3: today's high, low and rain chance.</figcaption></figure></li>
+        <li><figure class="frame"><img src="media/screen-details.jpg" alt="LCD reading Clear on the top line and 3mph wind 75%RH on the bottom line" loading="lazy"><figcaption>Screen 4: conditions, wind and humidity.</figcaption></figure></li>
       </ol>
     </div>
   </section>
@@ -157,16 +150,14 @@
             <h3>Flash MicroPython onto the Pico&nbsp;W</h3>
             <p>Hold BOOTSEL while plugging in USB. In Thonny, open <em>Run &rarr; Configure interpreter</em>, choose <em>MicroPython (Raspberry Pi Pico)</em>, click <em>Install or update MicroPython</em>, and pick the <strong>Pico&nbsp;W</strong> variant, which includes WiFi.</p>
           </div>
-          <!-- TODO: replace with <figure class="frame"><img src="media/build-pico.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Photo: Pico W seated in the kit"><div><p><strong>Photo: Pico W seated in the kit</strong><br><code>media/build-pico.jpg</code></p></div></div>
+          <figure class="frame"><img src="media/build-pico.jpg" alt="Raspberry Pi Pico W seated in the socket of the Pico Breadboard Kit, plugged in over USB" loading="lazy"><figcaption>The Pico W seated in the kit.</figcaption></figure>
         </li>
         <li>
           <div>
             <h3>Wire the LCD</h3>
             <p>GND&rarr;GND, VCC&rarr;VBUS, SDA&rarr;GP0, SCL&rarr;GP1, as in <a href="components.html#lcd">component 01</a>.</p>
           </div>
-          <!-- TODO: replace with <figure class="frame"><img src="media/build-lcd.jpg" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Photo: LCD wiring"><div><p><strong>Photo: LCD wiring</strong><br><code>media/build-lcd.jpg</code></p></div></div>
+          <figure class="frame"><img src="media/build-lcd.jpg" alt="LCD1602 with its backlight on, connected to the kit's pin headers by four jumper wires" loading="lazy"><figcaption>The LCD wired to the kit with four jumpers.</figcaption></figure>
         </li>
         <li>
           <div>
@@ -181,8 +172,7 @@
             <h3>Copy the files onto the Pico</h3>
             <p>In Thonny, save <code>main.py</code>, <code>lcd_i2c.py</code>, <code>jacket_model.py</code> and your own <code>secrets.py</code> to the Pico. Because the file is named <code>main.py</code>, it runs automatically whenever the Pico gets power.</p>
           </div>
-          <!-- TODO: replace with <figure class="frame"><img src="media/build-files.png" alt="..." loading="lazy"><figcaption>...</figcaption></figure> -->
-          <div class="video-slot" role="img" aria-label="Placeholder: Screenshot: the four files on the Pico in Thonny"><div><p><strong>Screenshot: the four files on the Pico in Thonny</strong><br><code>media/build-files.png</code></p></div></div>
+          <figure class="frame"><img src="media/build-files.png" alt="Thonny's file dialog listing jacket_model.py, lcd_i2c.py, main.py and secrets.py on the Pico" loading="lazy"><figcaption>The four files saved on the Pico.</figcaption></figure>
         </li>
       </ol>
     </div>
