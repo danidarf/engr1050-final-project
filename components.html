@@ -166,7 +166,7 @@ class LCDClass:
         <ol class="sequence">
           <li><figure class="frame"><img src="media/lcd-wiring.jpg" alt="Four jumper wires running from the back of the LCD to the kit's pin headers" loading="lazy"><figcaption>The four LCD jumpers going to the kit.</figcaption></figure></li>
           <li><figure class="frame"><img src="media/lcd-scan.png" alt="Thonny shell printing I2C devices found: [39] after running the LCD test" loading="lazy"><figcaption>Thonny output from the LCD test.</figcaption></figure></li>
-          <li><div class="video"><video controls playsinline preload="metadata" src="media/lcd-test.mp4"></video></div></li>
+          <li><figure class="frame"><div class="video"><video controls playsinline preload="metadata" src="media/lcd-test.mp4" aria-label="The LCD showing LCD is working with a counter ticking up"></video></div><figcaption>The test running: the counter on the LCD ticks up every second.</figcaption></figure></li>
         </ol>
       </article>
 
@@ -285,7 +285,7 @@ while True:
         <h3 class="sequence-title">Step by step</h3>
         <ol class="sequence">
           <li><figure class="frame"><img src="media/kit-wiring.jpg" alt="Jumper wires running from the Pico's left-side GP pins to the kit's BUTTON and LED headers" loading="lazy"><figcaption>Jumpers from the Pico's GP pins to the BUTTON and LED headers.</figcaption></figure></li>
-          <li><div class="video"><video controls playsinline preload="metadata" src="media/kit-test.mp4"></video></div></li>
+          <li><figure class="frame"><div class="video"><video controls playsinline preload="metadata" src="media/kit-test.mp4" aria-label="Pressing the kit buttons to move the lit LED and beep the buzzer"></video></div><figcaption>Pressing K1 moves the lit LED along; K2 beeps the buzzer.</figcaption></figure></li>
         </ol>
       </article>
 
@@ -308,6 +308,7 @@ while True:
           <div>
             <h3>How we tested it</h3>
             <p>The program prints the Pico&rsquo;s IP address and the current conditions in Thonny. We compared them with a weather app at the same time. The readings were close enough to give a good idea of the weather, but several of them were noticeably off from the app.</p>
+            <p>That is expected: Open-Meteo gives a weather model&rsquo;s estimate for a grid area around Penn, while the app uses its own data sources and stations, so readings a few degrees apart are normal.</p>
             <pre><code>Connecting to WiFi...
 Connected: True 172.20.10.9
 Time:       2026-11-30T20:15
@@ -450,7 +451,8 @@ for weather in tests:
         </div>
         <h3 class="sequence-title">Step by step</h3>
         <ol class="sequence">
-          <li><figure class="frame"><img src="media/model-test.png" alt="Thonny shell showing the six jacket model test cases with their probabilities and NONE, LIGHT or HEAVY results" loading="lazy"><figcaption>The six model test cases run on the Pico.</figcaption></figure></li>
+          <li><figure class="frame"><img src="media/ml-confusion.png" alt="Confusion matrix of predicted versus true jacket level on 2026 test hours" loading="lazy"><figcaption>Step 1, in Colab: on 5,184 hours of 2026 weather it never saw, the model is 98.4% accurate.</figcaption></figure></li>
+          <li><figure class="frame"><img src="media/model-test.png" alt="Thonny shell showing the six jacket model test cases with their probabilities and NONE, LIGHT or HEAVY results" loading="lazy"><figcaption>Step 2, on the Pico: the six test cases, including 52&deg;F turning from LIGHT to HEAVY when the wind picks up.</figcaption></figure></li>
         </ol>
       </article>
 

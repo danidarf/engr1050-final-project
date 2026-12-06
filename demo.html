@@ -32,7 +32,7 @@
       <h1>What should I wear today?</h1>
       <p class="lede">The full station running: the weather is loaded, the jacket LED is lit, and we press K1 to flip through all four screens.</p>
       <div style="margin-top:32px">
-        <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4"></video></div>
+        <div class="video"><video controls playsinline preload="metadata" src="media/final-demo.mp4" aria-label="Final demo of the weather station running and cycling through its four screens"></video></div>
       </div>
     </div>
   </section>
@@ -69,7 +69,7 @@
         <div>
           <p class="eyebrow">The display</p>
           <h2>Four screens</h2>
-          <p>Press K1 to step through them. Press K2 to fetch new weather right away. The values below are examples; the second row of screen 2 shows the two model probabilities.</p>
+          <p>Press K1 to step through them. Press K2 to fetch new weather right away. The values below are examples; the second row of screen 2 shows the two model probabilities. The rain chance on screen 3 is the highest chance at any hour today, so it can read high on a night that is currently clear.</p>
         </div>
         <div class="table-wrap">
           <table>
@@ -86,7 +86,7 @@
       <ol class="sequence four" style="margin-top:28px">
         <li><figure class="frame"><img src="media/screen-now.jpg" alt="LCD reading Philly 20:15 on the top line and 46F feels 42F on the bottom line" loading="lazy"><figcaption>Screen 1: current temperature and feels-like.</figcaption></figure></li>
         <li><figure class="frame"><img src="media/screen-jacket.jpg" alt="LCD reading Jacket: HEAVY on the top line and any 100% hvy 97% on the bottom line" loading="lazy"><figcaption>Screen 2: the jacket recommendation and the model's confidence.</figcaption></figure></li>
-        <li><figure class="frame"><img src="media/screen-today.jpg" alt="LCD reading Hi 58F Lo 42F on the top line and Rain chance 100% on the bottom line" loading="lazy"><figcaption>Screen 3: today's high, low and rain chance.</figcaption></figure></li>
+        <li><figure class="frame"><img src="media/screen-today.jpg" alt="LCD reading Hi 58F Lo 42F on the top line and Rain chance 100% on the bottom line" loading="lazy"><figcaption>Screen 3: today's high, low and highest rain chance.</figcaption></figure></li>
         <li><figure class="frame"><img src="media/screen-details.jpg" alt="LCD reading Clear on the top line and 3mph wind 75%RH on the bottom line" loading="lazy"><figcaption>Screen 4: conditions, wind and humidity.</figcaption></figure></li>
       </ol>
     </div>
